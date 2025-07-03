@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Calendar, ExternalLink, Briefcase, TrendingUp, Users, Zap } from 'lucide-react';
+import { MapPin, Calendar, ExternalLink, Briefcase, TrendingUp } from 'lucide-react';
 
 const Experience: React.FC = () => {
   const experiences = [
@@ -84,24 +84,21 @@ const Experience: React.FC = () => {
         </div>
 
         <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-8 md:left-1/2 md:transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-600 via-purple-600 to-pink-600"></div>
+          <div className="hidden md:block absolute left-8 md:left-1/2 md:transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-600 via-purple-600 to-pink-600"></div>
 
           <div className="space-y-16">
             {experiences.map((exp, index) => (
-              <div key={index} className={`relative flex items-start ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} flex-col`}>
-                {/* Timeline Dot */}
-                <div className="absolute left-8 md:left-1/2 md:transform md:-translate-x-1/2 w-6 h-6 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full border-4 border-slate-950 z-10 shadow-lg shadow-indigo-600/50"></div>
+              <div key={index} className={`relative flex flex-col md:flex-row ${index % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}>
+                <div className="hidden md:block absolute left-8 md:left-1/2 md:transform md:-translate-x-1/2 w-6 h-6 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full border-4 border-slate-950 z-10 shadow-lg shadow-indigo-600/50"></div>
 
-                <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'} ml-16 md:ml-0`}>
-                  <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-300 hover:scale-[1.02] group">
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-6">
+                <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'} md:ml-0`}>
+                  <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-300 hover:scale-[1.02] group">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
                       <div className="flex-1">
                         <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">
                           {exp.title}
                         </h3>
-                        <div className="flex items-center space-x-2 mb-3">
+                        <div className="flex items-center space-x-2 mb-2">
                           <Briefcase className="h-5 w-5 text-indigo-400" />
                           <span className="text-lg font-semibold text-indigo-400">{exp.company}</span>
                         </div>
@@ -116,7 +113,7 @@ const Experience: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      <div className="text-center ml-4">
+                      <div className="text-left sm:text-center ml-0 sm:ml-4">
                         <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
                           {exp.impact.metric}
                         </div>
@@ -124,14 +121,13 @@ const Experience: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-slate-300 mb-8 leading-relaxed">
+                    <p className="text-slate-300 mb-6 leading-relaxed">
                       {exp.description}
                     </p>
 
-                    {/* Projects */}
-                    <div className="space-y-6 mb-8">
+                    <div className="space-y-6 mb-6">
                       {exp.projects.map((project, projectIndex) => (
-                        <div key={projectIndex} className="bg-slate-800/30 rounded-xl p-6 border border-slate-700/30">
+                        <div key={projectIndex} className="bg-slate-800/30 rounded-xl p-5 sm:p-6 border border-slate-700/30">
                           <h4 className="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
                             <TrendingUp className="h-5 w-5 text-purple-400" />
                             <span>{project.name}</span>
@@ -148,7 +144,6 @@ const Experience: React.FC = () => {
                       ))}
                     </div>
 
-                    {/* Technologies */}
                     <div className="flex flex-wrap gap-2">
                       {exp.technologies.map((tech, techIndex) => (
                         <span

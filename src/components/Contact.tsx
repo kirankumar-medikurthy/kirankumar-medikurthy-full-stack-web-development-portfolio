@@ -1,33 +1,46 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle, Github, Linkedin, ExternalLink } from 'lucide-react';
+"use client";
+
+import React, { useState } from "react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle,
+  Github,
+  Linkedin,
+  ExternalLink,
+} from "lucide-react";
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      
+      setFormData({ name: "", email: "", subject: "", message: "" });
+
       setTimeout(() => {
         setIsSubmitted(false);
       }, 3000);
@@ -37,76 +50,86 @@ const Contact: React.FC = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
-      value: 'kirankumarmedikurthy@gmail.com',
-      href: 'mailto:kirankumarmedikurthy@gmail.com',
-      color: 'from-indigo-600 to-indigo-700'
+      label: "Email",
+      value: "kirankumarmedikurthy@gmail.com",
+      href: "mailto:kirankumarmedikurthy@gmail.com",
+      color: "from-indigo-600 to-indigo-700",
     },
     {
       icon: Phone,
-      label: 'Phone',
-      value: '+91-6300864688',
-      href: 'tel:+916300864688',
-      color: 'from-purple-600 to-purple-700'
+      label: "Phone",
+      value: "+91-6300864688",
+      href: "tel:+916300864688",
+      color: "from-purple-600 to-purple-700",
     },
     {
       icon: MapPin,
-      label: 'Location',
-      value: 'Bengaluru, India',
-      href: 'https://maps.google.com/?q=Bengaluru,India',
-      color: 'from-pink-600 to-pink-700'
-    }
+      label: "Location",
+      value: "Bengaluru, India",
+      href: "https://maps.google.com/?q=Bengaluru,India",
+      color: "from-pink-600 to-pink-700",
+    },
   ];
 
   const socialLinks = [
-    { 
-      icon: Github, 
-      href: 'https://github.com/kirankumar-medikurthy', 
-      label: 'GitHub',
-      color: 'hover:text-indigo-400 hover:border-indigo-500/50'
+    {
+      icon: Github,
+      href: "https://github.com/kirankumar-medikurthy",
+      label: "GitHub",
+      color: "hover:text-indigo-400 hover:border-indigo-500/50",
     },
-    { 
-      icon: Linkedin, 
-      href: 'https://linkedin.com/in/kirankumar-medikurthy', 
-      label: 'LinkedIn',
-      color: 'hover:text-purple-400 hover:border-purple-500/50'
+    {
+      icon: Linkedin,
+      href: "https://linkedin.com/in/kirankumar-medikurthy",
+      label: "LinkedIn",
+      color: "hover:text-purple-400 hover:border-purple-500/50",
     },
-    { 
-      icon: ExternalLink, 
-      href: '#', 
-      label: 'Portfolio',
-      color: 'hover:text-pink-400 hover:border-pink-500/50'
-    }
+    {
+      icon: ExternalLink,
+      href: "#",
+      label: "Portfolio",
+      color: "hover:text-pink-400 hover:border-pink-500/50",
+    },
   ];
 
   return (
-    <section id="contact" className="py-20 bg-slate-950/50">
+    <section id="contact" className="py-20 bg-slate-950/50 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Get In <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Touch</span>
+            Get In{" "}
+            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Touch
+            </span>
           </h2>
           <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            Ready to collaborate on your next project? Let's discuss how we can create scalable solutions together.
+            Ready to collaborate on your next project? Let's discuss how we can
+            create scalable solutions together.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-300">
             <h3 className="text-2xl font-bold text-white mb-6">Send Message</h3>
-            
+
             {isSubmitted ? (
               <div className="text-center py-12">
                 <CheckCircle className="h-16 w-16 text-green-400 mx-auto mb-4" />
-                <h4 className="text-xl font-semibold text-white mb-2">Message Sent!</h4>
-                <p className="text-slate-400">Thank you for reaching out. I'll get back to you soon.</p>
+                <h4 className="text-xl font-semibold text-white mb-2">
+                  Message Sent!
+                </h4>
+                <p className="text-slate-400">
+                  Thank you for reaching out. I'll get back to you soon.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-medium text-slate-300 mb-2"
+                    >
                       Name
                     </label>
                     <input
@@ -121,7 +144,10 @@ const Contact: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-medium text-slate-300 mb-2"
+                    >
                       Email
                     </label>
                     <input
@@ -136,9 +162,12 @@ const Contact: React.FC = () => {
                     />
                   </div>
                 </div>
-                
+
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-slate-300 mb-2">
+                  <label
+                    htmlFor="subject"
+                    className="block text-sm font-medium text-slate-300 mb-2"
+                  >
                     Subject
                   </label>
                   <input
@@ -152,9 +181,12 @@ const Contact: React.FC = () => {
                     placeholder="Project Collaboration"
                   />
                 </div>
-                
+
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium text-slate-300 mb-2"
+                  >
                     Message
                   </label>
                   <textarea
@@ -168,7 +200,7 @@ const Contact: React.FC = () => {
                     placeholder="Tell me about your project..."
                   />
                 </div>
-                
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -187,25 +219,33 @@ const Contact: React.FC = () => {
             )}
           </div>
 
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-800/50 hover:border-purple-500/30 transition-all duration-300">
-              <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
-              
+          <div className="flex flex-col space-y-8">
+            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-purple-500/30 transition-all duration-300">
+              <h3 className="text-2xl font-bold text-white mb-6">
+                Contact Information
+              </h3>
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
                   <a
                     key={index}
                     href={info.href}
-                    target={info.href.startsWith('http') ? '_blank' : undefined}
-                    rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    target={info.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      info.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="flex items-center space-x-4 p-4 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group"
                   >
-                    <div className={`p-3 bg-gradient-to-r ${info.color} rounded-xl group-hover:scale-110 transition-transform duration-300`}>
+                    <div
+                      className={`p-3 bg-gradient-to-r ${info.color} rounded-xl group-hover:scale-110 transition-transform duration-300`}
+                    >
                       <info.icon className="h-6 w-6 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-slate-400 font-medium">{info.label}</p>
+                      <p className="text-sm text-slate-400 font-medium">
+                        {info.label}
+                      </p>
                       <p className="text-white font-semibold">{info.value}</p>
                     </div>
                   </a>
@@ -213,10 +253,12 @@ const Contact: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-800/50 hover:border-cyan-500/30 transition-all duration-300">
-              <h3 className="text-2xl font-bold text-white mb-6">Connect With Me</h3>
-              
-              <div className="flex space-x-4 mb-6">
+            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-cyan-500/30 transition-all duration-300">
+              <h3 className="text-2xl font-bold text-white mb-6">
+                Connect With Me
+              </h3>
+
+              <div className="flex flex-wrap gap-4 mb-6">
                 {socialLinks.map((social, index) => (
                   <a
                     key={index}
@@ -234,12 +276,14 @@ const Contact: React.FC = () => {
               <div className="pt-6 border-t border-slate-800/50">
                 <h4 className="text-white font-semibold mb-3">Availability</h4>
                 <p className="text-slate-400 text-sm leading-relaxed mb-4">
-                  Currently open to new opportunities and exciting projects. 
+                  Currently open to new opportunities and exciting projects.
                   Available for both freelance work and full-time positions.
                 </p>
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="text-green-400 text-sm font-medium">Available for work</span>
+                  <span className="text-green-400 text-sm font-medium">
+                    Available for work
+                  </span>
                 </div>
               </div>
             </div>

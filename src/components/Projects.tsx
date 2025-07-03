@@ -130,14 +130,14 @@ const Projects: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <div key={index} className="group bg-slate-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-500 hover:scale-[1.02]">
               <div className="relative overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-48 sm:h-60 object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4">
                   <span className="px-3 py-1 bg-slate-900/80 backdrop-blur-sm text-slate-300 text-xs font-medium rounded-full border border-slate-700/50">
@@ -156,17 +156,16 @@ const Projects: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-8">
+              <div className="p-6 sm:p-8">
                 <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-indigo-400 transition-colors">
                   {project.title}
                 </h3>
-                
+
                 <p className="text-slate-300 mb-6 leading-relaxed">
                   {project.description}
                 </p>
 
-                {/* Impact Metrics */}
-                <div className="grid grid-cols-3 gap-4 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                   <div className="text-center">
                     <div className="text-lg font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
                       {project.impact.primary}
@@ -187,7 +186,6 @@ const Projects: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Features */}
                 <div className="mb-6">
                   <h4 className="text-white font-semibold mb-3 text-sm">Key Features:</h4>
                   <div className="grid grid-cols-1 gap-1">
@@ -205,7 +203,6 @@ const Projects: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Technologies */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.technologies.map((tech, techIndex) => (
                     <span
@@ -217,13 +214,12 @@ const Projects: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex space-x-3">
-                  <button className="flex items-center space-x-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:scale-105 text-sm">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button className="flex items-center justify-center space-x-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:scale-105 text-sm">
                     <ExternalLink className="h-4 w-4" />
                     <span>View Details</span>
                   </button>
-                  <button className="flex items-center space-x-2 bg-slate-800/50 hover:bg-slate-700/50 text-slate-300 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 text-sm border border-slate-700/50 hover:border-indigo-500/50">
+                  <button className="flex items-center justify-center space-x-2 bg-slate-800/50 hover:bg-slate-700/50 text-slate-300 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 text-sm border border-slate-700/50 hover:border-indigo-500/50">
                     <Github className="h-4 w-4" />
                     <span>Code</span>
                   </button>
@@ -233,7 +229,7 @@ const Projects: React.FC = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="text-center mt-12 px-4">
           <p className="text-slate-400 mb-4">
             These projects showcase real-world impact and technical expertise in building scalable solutions.
           </p>
