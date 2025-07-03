@@ -18,6 +18,12 @@ const Hero: React.FC = () => {
     }
   };
 
+  const handleResumeViewer = () => {
+    const resumeDriveLink =
+      "https://drive.google.com/file/d/1dUnVyG-dH98mCWteVgJDm6-ME0Y-olrl/view?usp=sharing";
+    window.open(resumeDriveLink, "_blank");
+  };
+
   return (
     <section id="home" className="min-h-screen relative overflow-hidden">
       <div className="absolute inset-0">
@@ -120,7 +126,10 @@ const Hero: React.FC = () => {
               </a>
             </div>
 
-            <button className="flex items-center space-x-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg shadow-indigo-600/25">
+            <button
+              className="flex items-center space-x-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg shadow-indigo-600/25"
+              onClick={handleResumeViewer}
+            >
               <Download className="h-5 w-5" />
               <span>Download Resume</span>
             </button>

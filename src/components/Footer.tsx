@@ -84,9 +84,9 @@ const Footer: React.FC = () => {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-slate-800/50">
           <div className="flex items-center space-x-2 text-slate-400 mb-4 md:mb-0">
-            <span>Built with</span>
+            <span>Made with</span>
             <Heart className="h-4 w-4 text-red-500 animate-pulse" />
-            <span>using React & TypeScript</span>
+            <span>by kirankumar-medikurthy</span>
           </div>
 
           {/* Social Links */}

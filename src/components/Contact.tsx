@@ -1,6 +1,5 @@
-"use client";
-
 import React, { useState } from "react";
+import emailjs from "emailjs-com";
 import {
   Mail,
   Phone,
@@ -19,32 +18,47 @@ const Contact: React.FC = () => {
     subject: "",
     message: "",
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [status, setStatus] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    const serviceId = "contact_service";
+    const templateId = "template_4jxgn7a";
+    const userId = "5zS20S7iLzTrbvYtL";
+
+    try {
+      const result = await emailjs.send(serviceId, templateId, formData, userId);
+      console.log("Email sent successfully:", result.text);
+      setStatus("Message sent successfully!");
       setIsSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
 
       setTimeout(() => {
         setIsSubmitted(false);
+        setStatus("");
       }, 3000);
-    }, 1000);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      console.error("Error sending email:", error.text);
+      setStatus("Failed to send message. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
@@ -200,6 +214,16 @@ const Contact: React.FC = () => {
                     placeholder="Tell me about your project..."
                   />
                 </div>
+
+                {status && (
+                  <p
+                    className={`text-sm ${
+                      status.includes("successfully") ? "text-green-400" : "text-red-400"
+                    }`}
+                  >
+                    {status}
+                  </p>
+                )}
 
                 <button
                   type="submit"
