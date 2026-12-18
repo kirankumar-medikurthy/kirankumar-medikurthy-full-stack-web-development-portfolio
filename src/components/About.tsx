@@ -1,194 +1,200 @@
 import React from "react";
 import {
-  Target,
-  Award,
-  TrendingUp,
-  Users,
-  Code2,
+  ArrowUpRight,
+  GraduationCap,
   Lightbulb,
+  Layers3,
+  Target,
 } from "lucide-react";
 
 const About: React.FC = () => {
-  const highlights = [
+  const principles = [
     {
-      icon: Code2,
-      title: "Frontend Expertise",
-      description:
-        "Specialized in React.js, Next.js, and modern JavaScript frameworks with a focus on performance optimization.",
-      color: "from-indigo-600 to-indigo-700",
-    },
-    {
-      icon: TrendingUp,
-      title: "Performance Optimization",
-      description:
-        "Proven track record of improving application performance, reducing load times, and enhancing user experience.",
-      color: "from-purple-600 to-purple-700",
-    },
-    {
+      number: "01",
       icon: Lightbulb,
-      title: "Innovation & Problem Solving",
+      title: "Problem first",
       description:
-        "Creative approach to solving complex technical challenges with scalable and maintainable solutions.",
-      color: "from-pink-600 to-pink-700",
+        "Understand the problem, challenge assumptions and choose the simplest effective solution.",
     },
     {
-      icon: Users,
-      title: "Cross-functional Collaboration",
+      number: "02",
+      icon: Layers3,
+      title: "Engineering for scale",
       description:
-        "Experience working with diverse teams including designers, backend engineers, and product managers.",
-      color: "from-cyan-600 to-cyan-700",
+        "Build systems with reliability, maintainability and performance at their core.",
     },
-  ];
-
-  const achievements = [
-    { number: "3+", label: "Years Experience" },
-    { number: "60%", label: "FTR Improvement" },
-    { number: "75%", label: "Cost Reduction" },
-    { number: "100%", label: "Project Success" },
+    {
+      number: "03",
+      icon: Target,
+      title: "Impact over output",
+      description:
+        "Measure success through meaningful improvements to products, people and businesses.",
+    },
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-20 bg-slate-950/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
-            About{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Me
-            </span>
-          </h2>
-          <p className="text-base sm:text-lg text-slate-400 max-w-2xl sm:max-w-3xl mx-auto">
-            Passionate about creating exceptional digital experiences through
-            innovative solutions and cutting-edge technology.
-          </p>
+    <section
+      id="about"
+      className="relative overflow-hidden bg-[#080D1A] py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        {/* Section Label */}
+        <div className="mb-16 flex items-center gap-4">
+          <span className="text-xs font-semibold tracking-[0.25em] text-indigo-400">
+            01 / ABOUT
+          </span>
+          <span className="h-px w-16 bg-slate-700" />
+          <span className="text-xs tracking-widest text-slate-500">
+            THE ENGINEER BEHIND THE CODE
+          </span>
         </div>
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-16">
-          {/* Left Column */}
-          <div className="space-y-8">
-            {/* Journey Card */}
-            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-300">
-              <div className="flex items-center space-x-3 mb-4 sm:mb-6">
-                <div className="p-3 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl">
-                  <Target className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
-                  My Journey
-                </h3>
-              </div>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-3">
-                As a skilled Software Engineer with a strong foundation in
-                Electronics and Communication Engineering, I've evolved into a
-                frontend specialist who thrives on creating scalable solutions
-                that drive business growth.
-              </p>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-3">
-                My experience spans from developing complex internal
-                applications at Turno to enhancing e-commerce platforms at
-                6thstreet, where I've consistently delivered solutions that
-                improve operational efficiency and user engagement.
-              </p>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                I believe in the power of data-driven decision making and have
-                successfully implemented systems that reduce costs, improve
-                performance, and enhance user experiences across various
-                domains.
-              </p>
-            </div>
+        {/* Introduction */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Headline */}
+          <div className="lg:col-span-6">
+            <h2 className="max-w-2xl text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              I build technology
+              <span className="block text-slate-500">that solves</span>
+              <span className="block bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                real problems.
+              </span>
+            </h2>
 
-            {/* Achievements Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {achievements.map((achievement, index) => (
-                <div
-                  key={index}
-                  className="bg-slate-900/30 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-slate-800/30 text-center hover:border-indigo-500/30 transition-all duration-300"
-                >
-                  <div className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-1 sm:mb-2">
-                    {achievement.number}
-                  </div>
-                  <div className="text-slate-400 text-xs sm:text-sm font-medium">
-                    {achievement.label}
-                  </div>
-                </div>
-              ))}
+            <div className="mt-10 flex items-center gap-10">
+              <div>
+                <p className="text-3xl font-semibold text-white sm:text-4xl">
+                  5+
+                </p>
+                <p className="mt-2 text-xs tracking-wide text-slate-500 sm:text-sm">
+                  Years in software engineering
+                </p>
+              </div>
+
+              <div className="h-12 w-px bg-slate-800" />
+
+              <div>
+                <p className="text-3xl font-semibold text-white sm:text-4xl">
+                  3
+                </p>
+                <p className="mt-2 text-xs tracking-wide text-slate-500 sm:text-sm">
+                  Engineering organizations
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Right Column */}
-          <div className="space-y-6">
-            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-purple-500/30 transition-all duration-300">
-              <div className="flex items-center space-x-3 mb-6 sm:mb-8">
-                <div className="p-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl">
-                  <Award className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
-                  Core Strengths
-                </h3>
-              </div>
+          {/* Narrative */}
+          <div className="flex flex-col justify-center lg:col-span-6">
+            <p className="text-lg leading-9 text-slate-300 sm:text-xl">
+              I'm a Software Engineer who enjoys working at the intersection of
+              product engineering, system design and problem-solving.
+            </p>
 
-              <div className="space-y-6">
-                {highlights.map((highlight, index) => (
-                  <div key={index} className="group">
-                    <div className="flex items-start space-x-4">
-                      <div
-                        className={`p-3 bg-gradient-to-r ${highlight.color} rounded-xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}
-                      >
-                        <highlight.icon className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="text-base sm:text-lg font-semibold text-white mb-1 group-hover:text-indigo-400 transition-colors">
-                          {highlight.title}
-                        </h4>
-                        <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                          {highlight.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <p className="mt-6 text-base leading-8 text-slate-400">
+              My journey has taken me from building customer-facing e-commerce
+              experiences at 6thStreet to improving operational systems at Turno
+              and engineering enterprise platforms at EY.
+            </p>
+
+            <p className="mt-5 text-base leading-8 text-slate-400">
+              Across these environments, I've learned that great software is
+              more than working functionality. It's about understanding the
+              underlying problem, making thoughtful engineering decisions and
+              creating solutions that deliver measurable value.
+            </p>
+
+            <p className="mt-5 text-base leading-8 text-slate-400">
+              I enjoy taking ownership of challenging problems, learning new
+              technologies and continuously improving the way I design and build
+              software.
+            </p>
           </div>
         </div>
-        <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-cyan-500/30 transition-all duration-300">
-          <div className="flex items-center space-x-3 mb-4 sm:mb-6">
-            <div className="p-3 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-xl">
-              <Award className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white">
-              Education
-            </h3>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Engineering Philosophy */}
+        <div className="mt-28 border-t border-slate-800/80 pt-12">
+          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h4 className="text-lg sm:text-xl font-semibold text-white mb-1 sm:mb-2">
-                B.Tech in Electronics and Communication Engineering
-              </h4>
-              <p className="text-indigo-400 text-sm font-medium mb-1 sm:mb-2">
-                Mother Theresa Institute of Engineering and Technology
+              <p className="text-xs font-semibold tracking-[0.2em] text-indigo-400">
+                HOW I THINK
               </p>
-              <p className="text-slate-400 text-sm mb-2">
-                July 2018 – July 2021 | Andhra Pradesh, India
-              </p>
-              <div className="flex items-center space-x-2">
-                <span className="text-slate-300 text-sm">CGPA:</span>
-                <span className="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent font-bold">
-                  8.0 / 10
-                </span>
+
+              <h3 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                My engineering principles.
+              </h3>
+            </div>
+
+            <p className="max-w-sm text-sm leading-7 text-slate-500">
+              The principles that guide how I approach engineering challenges
+              and build products.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            {principles.map((principle) => {
+              const Icon = principle.icon;
+
+              return (
+                <div
+                  key={principle.number}
+                  className="group border-t border-slate-800 pt-6 transition-colors duration-300 hover:border-indigo-400/60"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium text-slate-600">
+                      {principle.number}
+                    </span>
+
+                    <Icon className="h-5 w-5 text-indigo-400 transition-transform duration-300 group-hover:-translate-y-1" />
+                  </div>
+
+                  <h4 className="mt-8 text-xl font-semibold text-white">
+                    {principle.title}
+                  </h4>
+
+                  <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">
+                    {principle.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Education */}
+        <div className="mt-28 border-t border-slate-800/80 pt-10">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-5">
+              <div className="mt-1">
+                <GraduationCap className="h-6 w-6 text-indigo-400" />
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold tracking-[0.2em] text-indigo-400">
+                  EDUCATION
+                </p>
+
+                <h3 className="mt-3 text-lg font-semibold text-white sm:text-xl">
+                  B.Tech in Electronics & Communication Engineering
+                </h3>
+
+                <p className="mt-2 text-sm text-slate-400">
+                  Mother Theresa Institute of Engineering and Technology
+                </p>
+
+                <p className="mt-2 text-xs text-slate-500">
+                  2018 — 2021 · Andhra Pradesh, India
+                </p>
               </div>
             </div>
-            <div className="flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-1 sm:mb-2">
-                  8.0
-                </div>
-                <div className="text-slate-400 text-sm">
-                  Academic Excellence
-                </div>
+
+            <div className="flex items-center gap-3 border-t border-slate-800 pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+              <div>
+                <p className="text-2xl font-semibold text-white">8.0</p>
+                <p className="mt-1 text-xs text-slate-500">CGPA / 10</p>
               </div>
+
+              <ArrowUpRight className="h-4 w-4 text-slate-600" />
             </div>
           </div>
         </div>

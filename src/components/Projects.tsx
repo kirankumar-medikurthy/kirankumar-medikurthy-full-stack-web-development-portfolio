@@ -1,246 +1,310 @@
-import React from "react";
-import fassosProjectImage from "../assests/project-images/fassos-project-images/portfolio1.jpg";
-import NutrifyProjectImage from "../assests/project-images/nutrify-project-images/Nutrify.png";
+import React, { useState } from "react";
 import {
-  ExternalLink,
+  ArrowUpRight,
   Github,
-  Star,
-  TrendingUp,
-  Users,
-  Zap,
+  ExternalLink,
+  ChevronDown,
+  Layers3,
 } from "lucide-react";
 
+import fassosProjectImage from "../assests/project-images/fassos-project-images/portfolio1.jpg";
+import NutrifyProjectImage from "../assests/project-images/nutrify-project-images/Nutrify.png";
+
+interface Project {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  category: string;
+  type: string;
+  technologies: string[];
+  features: string[];
+  githubLink: string;
+  demoLink: string;
+}
+
+const projects: Project[] = [
+  {
+    id: "fassos",
+    number: "01",
+    title: "Faaso's",
+    subtitle: "Food Ordering & Delivery Platform",
+    description:
+      "A food ordering web application designed to simplify restaurant discovery and online ordering. Built an intuitive shopping experience with authentication, product discovery, cart management, and payment workflows.",
+    image: fassosProjectImage,
+    category: "Food & Commerce",
+    type: "Personal Project",
+    technologies: ["React.js", "JavaScript", "HTML5", "CSS3"],
+    features: [
+      "Social sign-in and user authentication",
+      "Categorized product discovery with offers",
+      "Shopping cart and payment gateway integration",
+      "Address management and navigation",
+    ],
+    githubLink:
+      "https://github.com/kirankumar-medikurthy/fasso_s-project-Unit-3-",
+    demoLink: "https://fassos-clone.vercel.app/",
+  },
+  {
+    id: "nutrify",
+    number: "02",
+    title: "Nutrify",
+    subtitle: "Nutrition & Healthcare E-commerce Platform",
+    description:
+      "A healthcare-focused e-commerce application centered around the Nutricon instrument. The platform provides product information, nutrition deficiency test details, and an online purchasing experience.",
+    image: NutrifyProjectImage,
+    category: "Healthcare & E-commerce",
+    type: "Full-Stack Project",
+    technologies: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JavaScript",
+      "CSS3",
+    ],
+    features: [
+      "User authentication and authorization",
+      "Nutricon product information and details",
+      "Nutrition deficiency test information",
+      "Product purchasing and payment workflows",
+    ],
+    githubLink:
+      "https://github.com/kirankumar-medikurthy/Nutrify-Unit-4-Project-",
+    demoLink: "https://nutrifyunit4.vercel.app/",
+  },
+];
+
 const Projects: React.FC = () => {
-  const projects = [
-    {
-      title: "Faaso's Food Delivery App",
-      description:
-        "Faaso's is an online food ordering web application that allows users to order food from their favorite restaurants with a seamless user experience.",
-      image: fassosProjectImage,
-      category: "Food Ordering Application",
-      features: [
-        "Social Sign-in/Sign-up.",
-        "Categorized products page with offer section.",
-        "Add to cart and payment gateway.",
-        "Address page with navigation",
-      ],
-      technologies: ["HTML", "CSS", "JavaScript", "React.js"],
-      impact: {
-        primary: "Conversion",
-        secondary: "Efficiency",
-        tertiary: "Onboarding",
-      },
-      githubLink:
-        "https://github.com/kirankumar-medikurthy/fasso-s_project-Unit-3-",
-      demoLink: "https://fassos-clone.vercel.app/",
-      status: "Production",
-      type: "Personal Project",
-    },
-    {
-      title: "Nutrify",
-      description:
-        "In Nutrify Project clone mainly Emphasize one instrument named Nutricon, It mainly gives information about nutrition deficiency.",
-      image: NutrifyProjectImage,
-      category: "Nutricon Medical Platform",
-      features: [
-        "User Authentication and Authorization.",
-        "Nutricon Instrument Product Details Page.",
-        "Nutricion Deficiency Test Information Page.",
-        "Nutricion device buying and selling page.",
-        "Nutricion payment gateway.",
-      ],
-      technologies: [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "Mongo DB",
-        "Mobile Development",
-        "API Optimization",
-      ],
-      impact: {
-        primary: "Performance",
-        secondary: "Accessibility",
-        tertiary: "Engagement",
-      },
-      githubLink:
-        "https://github.com/kirankumar-medikurthy/Nutrify-Unit-4-Project-",
-      demoLink: "https://nutrifyunit4.vercel.app/",
-      status: "Production",
-      type: "E-commerce",
-    },
-  ];
+  const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "Live":
-      case "Production":
-        return "bg-green-600 text-white";
-      case "Beta":
-        return "bg-orange-600 text-white";
-      default:
-        return "bg-blue-600 text-white";
-    }
-  };
-
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case "E-commerce":
-        return Star;
-      case "Analytics":
-        return TrendingUp;
-      case "Optimization":
-        return Zap;
-      default:
-        return Users;
-    }
+  const toggleProject = (projectId: string): void => {
+    setExpandedProject((current) => (current === projectId ? null : projectId));
   };
 
   return (
-    <section id="projects" className="py-20 bg-slate-900/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Featured{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Projects
-            </span>
-          </h2>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            Real-world applications that demonstrate expertise in scalable
-            solutions, performance optimization, and user-centric design.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="group bg-slate-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-500 hover:scale-[1.02]"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-48 sm:h-60 object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 bg-slate-900/80 backdrop-blur-sm text-slate-300 text-xs font-medium rounded-full border border-slate-700/50">
-                    {project.category}
-                  </span>
-                </div>
-                <div className="absolute top-4 right-4">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(
-                      project.status
-                    )}`}
-                  >
-                    {project.status}
-                  </span>
-                </div>
-                <div className="absolute bottom-4 right-4">
-                  {React.createElement(getTypeIcon(project.type), {
-                    className: "h-6 w-6 text-white/80",
-                  })}
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-indigo-400 transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-slate-300 mb-6 leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                  <div className="text-center">
-                    <div className="text-lg font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
-                      {project.impact.primary}
-                    </div>
-                    <div className="text-xs text-slate-400">Primary Impact</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-lg font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                      {project.impact.secondary}
-                    </div>
-                    <div className="text-xs text-slate-400">Secondary</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-lg font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                      {project.impact.tertiary}
-                    </div>
-                    <div className="text-xs text-slate-400">Additional</div>
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <h4 className="text-white font-semibold mb-3 text-sm">
-                    Key Features:
-                  </h4>
-                  <div className="grid grid-cols-1 gap-1">
-                    {project.features
-                      .slice(0, 4)
-                      .map((feature, featureIndex) => (
-                        <span
-                          key={featureIndex}
-                          className="text-slate-400 text-sm flex items-center space-x-2"
-                        >
-                          <ExternalLink className="h-3 w-3 text-cyan-400 flex-shrink-0" />
-                          <span>{feature}</span>
-                        </span>
-                      ))}
-                    {project.features.length > 4 && (
-                      <span className="text-slate-500 text-xs mt-1">
-                        +{project.features.length - 4} more features
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-2 py-1 bg-slate-800/50 text-slate-300 text-xs rounded border border-slate-700/50 font-mono hover:bg-slate-700/50 hover:border-indigo-500/50 transition-all duration-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <button className="flex items-center justify-center space-x-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:scale-105 text-sm" onClick={() => window.open(project.demoLink, "_blank")}>
-                    <ExternalLink className="h-4 w-4" />
-                    <span>View Details</span>
-                  </button>
-                  <button className="flex items-center justify-center space-x-2 bg-slate-800/50 hover:bg-slate-700/50 text-slate-300 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 text-sm border border-slate-700/50 hover:border-indigo-500/50" onClick={() => window.open(project.githubLink, "_blank")}>
-                    <Github className="h-4 w-4" />
-                    <span>Code</span>
-                  </button>
-                </div>
-              </div>
+    <section
+      id="projects"
+      className="relative overflow-hidden bg-slate-900/30 py-24 sm:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Section Heading */}
+        <div className="mb-16 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-indigo-400" />
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-300">
+                Selected work
+              </span>
             </div>
-          ))}
-        </div>
 
-        <div className="text-center mt-12 px-4">
-          <p className="text-slate-400 mb-4">
-            These projects showcase real-world impact and technical expertise in
-            building scalable solutions.
-          </p>
+            <h2 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Projects<span className="text-indigo-400">.</span>
+            </h2>
+
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-400">
+              A collection of applications I've built, exploring product
+              engineering, full-stack development, and user-centric experiences.
+            </p>
+          </div>
+
           <a
             href="https://github.com/kirankumar-medikurthy"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 text-slate-400 hover:text-indigo-400 transition-colors"
+            className="inline-flex w-fit items-center gap-2 border-b border-slate-700 pb-2 text-sm font-medium text-slate-300 transition-colors hover:border-indigo-400 hover:text-indigo-300"
           >
-            <Github className="h-5 w-5" />
-            <span>View more projects on GitHub</span>
+            Explore GitHub
+            <ArrowUpRight size={16} />
           </a>
+        </div>
+
+        {/* Projects */}
+        <div className="space-y-20 lg:space-y-28">
+          {projects.map((project, index) => {
+            const isExpanded = expandedProject === project.id;
+
+            return (
+              <article
+                key={project.id}
+                className="group grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-12"
+              >
+                {/* Project Preview */}
+                <div
+                  className={`relative lg:col-span-7 ${
+                    index % 2 !== 0 ? "lg:order-2" : ""
+                  }`}
+                >
+                  <div className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900 shadow-2xl shadow-black/20">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} project preview`}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+
+                      <div className="absolute left-5 top-5">
+                        <span className="rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-xs font-medium text-slate-200 backdrop-blur-md">
+                          {project.category}
+                        </span>
+                      </div>
+
+                      <div className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-slate-950/70 text-white backdrop-blur-md transition-all duration-300 group-hover:border-indigo-400 group-hover:bg-indigo-600">
+                        <ArrowUpRight size={20} />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Background Accent */}
+                  <div className="pointer-events-none absolute -bottom-5 -right-5 -z-10 h-32 w-32 rounded-full bg-indigo-600/10 blur-3xl" />
+                </div>
+
+                {/* Project Information */}
+                <div
+                  className={`lg:col-span-5 ${
+                    index % 2 !== 0 ? "lg:order-1" : ""
+                  }`}
+                >
+                  <div className="mb-5 flex items-center gap-3">
+                    <span className="font-mono text-sm font-medium text-indigo-400">
+                      {project.number}
+                    </span>
+
+                    <span className="h-px w-10 bg-slate-700" />
+
+                    <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                      {project.type}
+                    </span>
+                  </div>
+
+                  <h3 className="text-3xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-indigo-300 sm:text-4xl">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm font-medium text-indigo-300/90 sm:text-base">
+                    {project.subtitle}
+                  </p>
+
+                  <p className="mt-6 text-sm leading-8 text-slate-400 sm:text-base">
+                    {project.description}
+                  </p>
+
+                  {/* Technology Stack */}
+                  <div className="mt-7">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+                      Built with
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded-md border border-slate-700/60 bg-slate-800/50 px-3 py-1.5 font-mono text-xs text-slate-300 transition-colors hover:border-indigo-500/50 hover:text-white"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Expandable Features */}
+                  <div className="mt-7 border-t border-slate-800">
+                    <button
+                      type="button"
+                      onClick={() => toggleProject(project.id)}
+                      aria-expanded={isExpanded}
+                      aria-controls={`${project.id}-features`}
+                      className="flex w-full items-center justify-between py-4 text-left text-sm font-medium text-slate-300 transition-colors hover:text-indigo-300"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Layers3 size={16} />
+                        Key capabilities
+                      </span>
+
+                      <ChevronDown
+                        size={17}
+                        className={`transition-transform duration-300 ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <ul
+                        id={`${project.id}-features`}
+                        className="space-y-3 pb-5"
+                      >
+                        {project.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-3 text-sm leading-6 text-slate-400"
+                          >
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {/* Project Links */}
+                  <div className="mt-5 flex flex-wrap items-center gap-5">
+                    <a
+                      href={project.demoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+                    >
+                      <ExternalLink size={16} />
+                      Live Preview
+                    </a>
+
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-white"
+                    >
+                      <Github size={18} />
+                      Source Code
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Closing CTA */}
+        <div className="mt-24 border-t border-slate-800 pt-10">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <h3 className="text-xl font-semibold text-white">
+                Interested in how I build?
+              </h3>
+
+              <p className="mt-2 text-sm leading-7 text-slate-400">
+                Explore more of my code, experiments, and engineering work.
+              </p>
+            </div>
+
+            <a
+              href="https://github.com/kirankumar-medikurthy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-indigo-300 transition-colors hover:text-indigo-200"
+            >
+              <Github size={18} />
+              More on GitHub
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
         </div>
       </div>
     </section>

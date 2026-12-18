@@ -5,61 +5,36 @@ import {
   Phone,
   MapPin,
   Send,
-  CheckCircle,
+  CheckCircle2,
   Github,
   Linkedin,
   ExternalLink,
+  Loader2,
+  ArrowUpRight,
 } from "lucide-react";
 
+interface ContactFormData {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
+type SubmissionStatus = "idle" | "success" | "error";
+
+const initialFormData: ContactFormData = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+};
+
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState<ContactFormData>(initialFormData);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [status, setStatus] = useState("");
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    const serviceId = "contact_service";
-    const templateId = "template_4jxgn7a";
-    const userId = "5zS20S7iLzTrbvYtL";
-
-    try {
-      const result = await emailjs.send(serviceId, templateId, formData, userId);
-      console.log("Email sent successfully:", result.text);
-      setStatus("Message sent successfully!");
-      setIsSubmitted(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-
-      setTimeout(() => {
-        setIsSubmitted(false);
-        setStatus("");
-      }, 3000);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
-      console.error("Error sending email:", error.text);
-      setStatus("Failed to send message. Please try again later.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const [submissionStatus, setSubmissionStatus] =
+    useState<SubmissionStatus>("idle");
 
   const contactInfo = [
     {
@@ -67,21 +42,18 @@ const Contact: React.FC = () => {
       label: "Email",
       value: "kirankumarmedikurthy@gmail.com",
       href: "mailto:kirankumarmedikurthy@gmail.com",
-      color: "from-indigo-600 to-indigo-700",
     },
     {
       icon: Phone,
       label: "Phone",
       value: "+91-6300864688",
       href: "tel:+916300864688",
-      color: "from-purple-600 to-purple-700",
     },
     {
       icon: MapPin,
       label: "Location",
       value: "Bengaluru, India",
       href: "https://maps.google.com/?q=Bengaluru,India",
-      color: "from-pink-600 to-pink-700",
     },
   ];
 
@@ -90,228 +62,378 @@ const Contact: React.FC = () => {
       icon: Github,
       href: "https://github.com/kirankumar-medikurthy",
       label: "GitHub",
-      color: "hover:text-indigo-400 hover:border-indigo-500/50",
     },
     {
       icon: Linkedin,
       href: "https://linkedin.com/in/kirankumar-medikurthy",
       label: "LinkedIn",
-      color: "hover:text-purple-400 hover:border-purple-500/50",
     },
     {
       icon: ExternalLink,
-      href: "#",
+      href: "https://kirankumar-medikurthy-portfolio.vercel.app/",
       label: "Portfolio",
-      color: "hover:text-pink-400 hover:border-pink-500/50",
     },
   ];
 
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    if (submissionStatus !== "idle") {
+      setSubmissionStatus("idle");
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (isSubmitting) return;
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      console.error("EmailJS configuration is missing.");
+      setSubmissionStatus("error");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmissionStatus("idle");
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        publicKey,
+      );
+
+      setFormData(initialFormData);
+      setSubmissionStatus("success");
+    } catch (error: unknown) {
+      console.error("EmailJS error:", error);
+      setSubmissionStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <section id="contact" className="py-20 bg-slate-950/50 scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Get In{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Touch
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-slate-950 py-24 sm:py-28 scroll-mt-20"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Section heading */}
+        <div className="mb-16 max-w-3xl">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="h-px w-8 bg-indigo-400" />
+            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-indigo-400">
+              Get in touch
             </span>
+          </div>
+
+          <h2 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Let's build something
+            <span className="block text-slate-500">meaningful together.</span>
           </h2>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            Ready to collaborate on your next project? Let's discuss how we can
-            create scalable solutions together.
+
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+            Have an opportunity, a technical challenge, or an interesting idea?
+            I'd be happy to connect and explore how I can contribute.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-indigo-500/30 transition-all duration-300">
-            <h3 className="text-2xl font-bold text-white mb-6">Send Message</h3>
-
-            {isSubmitted ? (
-              <div className="text-center py-12">
-                <CheckCircle className="h-16 w-16 text-green-400 mx-auto mb-4" />
-                <h4 className="text-xl font-semibold text-white mb-2">
-                  Message Sent!
-                </h4>
-                <p className="text-slate-400">
-                  Thank you for reaching out. I'll get back to you soon.
-                </p>
+        {/* Main content */}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          {/* Contact form */}
+          <div>
+            <div className="mb-8">
+              <div className="mb-3 flex items-center gap-2 text-indigo-400">
+                <Mail size={17} />
+                <span className="text-xs font-semibold uppercase tracking-widest">
+                  Send a message
+                </span>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-medium text-slate-300 mb-2"
-                    >
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
-                      placeholder="Your Name"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-slate-300 mb-2"
-                    >
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                </div>
 
+              <h3 className="text-2xl font-semibold text-white">
+                Start a conversation
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-slate-400">
+                Fill in the details below and I'll get back to you.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Name and Email */}
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="subject"
-                    className="block text-sm font-medium text-slate-300 mb-2"
+                    htmlFor="contact-name"
+                    className="mb-2 block text-sm font-medium text-slate-300"
                   >
-                    Subject
+                    Your name
                   </label>
+
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
+                    autoComplete="name"
+                    value={formData.name}
                     onChange={handleChange}
+                    placeholder="Your full name"
                     required
-                    className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
-                    placeholder="Project Collaboration"
+                    maxLength={100}
+                    className="w-full rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                   />
                 </div>
 
                 <div>
                   <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-slate-300 mb-2"
+                    htmlFor="contact-email"
+                    className="mb-2 block text-sm font-medium text-slate-300"
                   >
-                    Message
+                    Email address
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
+
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={formData.email}
                     onChange={handleChange}
+                    placeholder="your@email.com"
                     required
-                    rows={6}
-                    className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300 resize-none"
-                    placeholder="Tell me about your project..."
+                    maxLength={254}
+                    className="w-full rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                   />
                 </div>
+              </div>
 
-                {status && (
-                  <p
-                    className={`text-sm ${
-                      status.includes("successfully") ? "text-green-400" : "text-red-400"
-                    }`}
-                  >
-                    {status}
-                  </p>
+              {/* Subject */}
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-2 block text-sm font-medium text-slate-300"
+                >
+                  Subject
+                </label>
+
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="Job opportunity / Collaboration"
+                  required
+                  maxLength={150}
+                  className="w-full rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              {/* Message */}
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm font-medium text-slate-300"
+                >
+                  Message
+                </label>
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me what you'd like to discuss..."
+                  required
+                  minLength={10}
+                  maxLength={3000}
+                  rows={5}
+                  className="w-full resize-y rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3.5 text-sm leading-7 text-white outline-none transition placeholder:text-slate-600 hover:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              {/* Submission feedback */}
+              <div aria-live="polite" aria-atomic="true">
+                {submissionStatus === "success" && (
+                  <div className="flex items-start gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-4">
+                    <CheckCircle2
+                      size={19}
+                      className="mt-0.5 shrink-0 text-emerald-400"
+                    />
+                    <div>
+                      <p className="text-sm font-medium text-emerald-400">
+                        Message sent successfully!
+                      </p>
+                      <p className="mt-1 text-xs leading-5 text-slate-400">
+                        Thank you for reaching out. I'll get back to you soon.
+                      </p>
+                    </div>
+                  </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 disabled:from-slate-600 disabled:to-slate-600 text-white px-6 py-4 rounded-xl font-semibold transition-all duration-300 disabled:cursor-not-allowed hover:scale-105"
-                >
-                  {isSubmitting ? (
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                  ) : (
-                    <>
-                      <Send className="h-5 w-5" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+                {submissionStatus === "error" && (
+                  <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-4">
+                    <p className="text-sm font-medium text-red-400">
+                      Unable to send your message.
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
+                      Please try again or email me directly.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Submit button */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-indigo-500 px-6 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Sending message...
+                  </>
+                ) : (
+                  <>
+                    Send message
+                    <Send
+                      size={17}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </>
+                )}
+              </button>
+            </form>
           </div>
 
-          <div className="flex flex-col space-y-8">
-            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-purple-500/30 transition-all duration-300">
-              <h3 className="text-2xl font-bold text-white mb-6">
-                Contact Information
-              </h3>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <a
-                    key={index}
-                    href={info.href}
-                    target={info.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      info.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="flex items-center space-x-4 p-4 rounded-xl hover:bg-slate-800/50 transition-all duration-300 group"
-                  >
-                    <div
-                      className={`p-3 bg-gradient-to-r ${info.color} rounded-xl group-hover:scale-110 transition-transform duration-300`}
+          {/* Contact information */}
+          <aside className="flex flex-col">
+            <div className="border-t border-slate-800 pt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                Contact information
+              </p>
+
+              <div className="mt-7 space-y-7">
+                {contactInfo.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={
+                        item.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        item.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="group flex items-start gap-4"
                     >
-                      <info.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-400 font-medium">
-                        {info.label}
-                      </p>
-                      <p className="text-white font-semibold">{info.value}</p>
-                    </div>
-                  </a>
-                ))}
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-indigo-400 transition-colors group-hover:border-indigo-500/40 group-hover:bg-indigo-500/10">
+                        <Icon size={19} />
+                      </div>
+
+                      <div className="min-w-0 flex-1 pt-0.5">
+                        <p className="text-xs text-slate-500">{item.label}</p>
+
+                        <p className="mt-1 break-words text-sm font-medium text-slate-200 transition-colors group-hover:text-indigo-400">
+                          {item.value}
+                        </p>
+                      </div>
+
+                      <ArrowUpRight
+                        size={16}
+                        className="mt-1 shrink-0 text-slate-600 transition-colors group-hover:text-indigo-400"
+                      />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="bg-slate-900/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-800/50 hover:border-cyan-500/30 transition-all duration-300">
-              <h3 className="text-2xl font-bold text-white mb-6">
-                Connect With Me
-              </h3>
+            {/* Social links */}
+            <div className="mt-12 border-t border-slate-800 pt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                Find me online
+              </p>
 
-              <div className="flex flex-wrap gap-4 mb-6">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`p-4 bg-slate-800/50 rounded-xl border border-slate-700/50 transition-all duration-300 hover:scale-110 group ${social.color}`}
-                    aria-label={social.label}
-                  >
-                    <social.icon className="h-6 w-6 text-slate-400 group-hover:text-current transition-colors" />
-                  </a>
-                ))}
-              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {socialLinks.map((social) => {
+                  const Icon = social.icon;
 
-              <div className="pt-6 border-t border-slate-800/50">
-                <h4 className="text-white font-semibold mb-3">Availability</h4>
-                <p className="text-slate-400 text-sm leading-relaxed mb-4">
-                  Currently open to new opportunities and exciting projects.
-                  Available for both freelance work and full-time positions.
-                </p>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="text-green-400 text-sm font-medium">
-                    Available for work
-                  </span>
-                </div>
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit my ${social.label} profile`}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/50 px-4 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-indigo-500/40 hover:text-indigo-400"
+                    >
+                      <Icon size={17} />
+                      {social.label}
+                      <ArrowUpRight size={14} className="text-slate-500" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
-          </div>
+
+            {/* Availability */}
+            <div className="mt-12 border-l-2 border-indigo-500/70 pl-5">
+              <p className="text-sm font-semibold text-white">
+                Open to full-time opportunities
+              </p>
+
+              <p className="mt-2 max-w-sm text-sm leading-7 text-slate-400">
+                Interested in React and Java / Spring Boot full-stack
+                engineering roles, building scalable products and solving
+                meaningful engineering problems.
+              </p>
+            </div>
+
+            {/* Direct email */}
+            <div className="mt-auto pt-14">
+              <p className="text-sm text-slate-500">Have something in mind?</p>
+
+              <a
+                href="mailto:kirankumarmedikurthy@gmail.com"
+                className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-indigo-400 transition-colors hover:text-indigo-300"
+              >
+                Let's talk
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-20 border-t border-slate-800 pt-6">
+          <p className="text-center text-xs text-slate-600">
+            Designed and built with React, TypeScript and Tailwind CSS.
+          </p>
         </div>
       </div>
     </section>
