@@ -1,2 +1,17 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Vite cache
+.vite/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment files
 .env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store

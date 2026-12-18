@@ -22,7 +22,7 @@ const Hero: React.FC = () => {
 
   const handleResumeViewer = () => {
     window.open(
-      "https://drive.google.com/file/d/1z-SMvPx-CQpv-NTVAwKxleNMz_Kem39X/view?usp=sharing",
+      "https://drive.google.com/file/d/1kDSL7niN76HLp1s92vEUyx3IQm9GtFiQ/view?usp=sharing",
       "_blank",
       "noopener,noreferrer",
     );
@@ -62,7 +62,7 @@ const Hero: React.FC = () => {
               <div className="relative w-[260px] h-[320px] sm:w-[320px] sm:h-[390px] lg:w-[370px] lg:h-[450px] rounded-[28px] overflow-hidden border border-white/10 bg-slate-900 shadow-2xl">
                 <img
                   src={kirankumarMedikurthyProfileImage}
-                  alt="Kiran Kumar Medikurthy - Software Engineer"
+                  alt="Kiran Kumar Medikurthy - Senior Software Engineer"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="eager"
                 />
@@ -76,7 +76,7 @@ const Hero: React.FC = () => {
                     Kiran Kumar Medikurthy
                   </p>
                   <p className="text-slate-300 text-sm mt-1">
-                    Software Engineer
+                    Senior Software Engineer
                   </p>
                 </div>
               </div>
@@ -114,7 +114,7 @@ const Hero: React.FC = () => {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 mb-7">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <span className="text-sm text-indigo-300 font-medium">
-                Software Engineer | Building Scalable Products
+                Senior Software Engineer | Building Scalable Products
               </span>
             </div>
 

@@ -67,7 +67,7 @@ const About: React.FC = () => {
                   5+
                 </p>
                 <p className="mt-2 text-xs tracking-wide text-slate-500 sm:text-sm">
-                  Years in software engineering
+                  Years in senior software engineering
                 </p>
               </div>
 
@@ -87,7 +87,7 @@ const About: React.FC = () => {
           {/* Narrative */}
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-lg leading-9 text-slate-300 sm:text-xl">
-              I'm a Software Engineer who enjoys working at the intersection of
+              I'm a Senior Software Engineer who enjoys working at the intersection of
               product engineering, system design and problem-solving.
             </p>
 
